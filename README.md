@@ -2,7 +2,7 @@
 
 Лёгкий десктопный виджет для Windows в одном файле C#: показывает имя компьютера, текущего пользователя, основной IPv4-адрес и ID хоста Aspia. Не требует Rainmeter, сторонних библиотек или установленного SDK — собирается встроенным в Windows компилятором `.NET Framework`.
 
-![Пример отображения данных](пример.png)
+![Пример отображения данных](test.png)
 
 > На изображении показан пример данных на демонстрационной подложке. В самой программе фон полностью прозрачный: виджет рисует только текст, а сквозь него видны обои и окна.
 
@@ -151,95 +151,3 @@ promt.md         Подробное техническое задание и т�
 promt-old.md     Предыдущая версия технического задания
 README.md        Описание проекта и инструкция
 ```
-
-## Публикация на GitHub
-
-Ниже — инструкция для публикации этой папки как репозитория GitHub. Замените `<username>` и `<repo>` на свои значения (например, `ipinfo-widget`).
-
-### Вариант 1. Через Git из командной строки
-
-1. Установите Git для Windows, если он ещё не установлен.
-2. Откройте терминал (PowerShell или Git Bash) в папке проекта.
-3. При первом использовании Git задайте имя и email (если ещё не заданы):
-
-```bat
-git config --global user.name "Ваше имя"
-git config --global user.email "you@example.com"
-```
-
-4. Инициализируйте репозиторий и сделайте первый коммит:
-
-```bat
-git init
-git add .
-git commit -m "Initial commit: IPInfo desktop widget"
-git branch -M main
-```
-
-5. Создайте **пустой** репозиторий на GitHub: <https://github.com/new>. Не добавляйте при создании README, `.gitignore` и лицензию, иначе первый `push` может конфликтовать.
-6. Подключите удалённый репозиторий и отправьте код:
-
-```bat
-git remote add origin https://github.com/<username>/<repo>.git
-git push -u origin main
-```
-
-Если `origin` уже был добавлен ранее, замените адрес:
-
-```bat
-git remote set-url origin https://github.com/<username>/<repo>.git
-git push -u origin main
-```
-
-При первом `push` Git запросит авторизацию на GitHub. Удобнее использовать Git Credential Manager или Personal Access Token вместо пароля.
-
-### Вариант 2. Через GitHub CLI (`gh`)
-
-Если установлен GitHub CLI:
-
-```bat
-gh auth login
-git init
-git add .
-git commit -m "Initial commit: IPInfo desktop widget"
-git branch -M main
-gh repo create <repo> --public --source=. --remote=origin --push
-```
-
-Для приватного репозитория замените `--public` на `--private`.
-
-### Что публиковать
-
-- Обязательно: `ipinfo.cs`, `README.md`, `пример.png`.
-- `ipinfo.exe` можно хранить прямо в репозитории (как сейчас) или не коммитить, а прикреплять к GitHub Releases.
-- `promt.md` и `promt-old.md` — служебные документы; публикуйте, если не против показать историю задания.
-- Не добавляйте в репозиторий временные логи, скриншоты тестов и локальные файлы IDE.
-
-Полезные команды:
-
-```bat
-git status
-git log --oneline
-```
-
-### Оформление репозитория на GitHub
-
-В настройках репозитория (кнопка **About**):
-
-- **Description:** `Лёгкий виджет рабочего стола Windows: компьютер, пользователь, IPv4 и ID Aspia. Один файл C#, без сторонних библиотек.`
-- **Topics:** `windows`, `csharp`, `win32`, `desktop-widget`, `layered-window`, `rainmeter-alternative`, `aspia`.
-
-### Релиз с готовым exe (опционально)
-
-Если не хотите хранить `ipinfo.exe` в ветке, создайте релиз:
-
-```bat
-git tag v1.0.0
-git push origin v1.0.0
-```
-
-На GitHub откройте **Releases → Draft a new release**, выберите тег `v1.0.0` и прикрепите `ipinfo.exe`. Исходный код попадёт в архив автоматически.
-
-## Лицензия
-
-Файл лицензии в репозитории не добавлен. Если планируете распространять проект как открытый, добавьте `LICENSE` (например, MIT или Apache-2.0) и укажите выбранную лицензию в этом разделе.
